@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    function:
+      definition: consumer;producer
+    stream:
+      kafka:
+        bindings:
+          producer-out-0:
+            producer:
+              configuration:
+                key.serializer: org.apache.kafka.common.serialization.StringSerializer
+                value.serializer: org.springframework.kafka.support.serializer.JsonSerializer
+          consumer-in-0:
+            consumer:
+              configuration:
+                key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+                value.deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+        binder:
+          brokers: localhost:9092
+            
+      bindings:
+        producer-out-0:
+            destination : input-topic
+            producer:
+                useNativeEncoding: true # This enables using the custom serializer
+        consumer-in-0:
+            destination : input-topic
+            consumer:
+              use-native-decoding: true # This enables using the custom deserializer

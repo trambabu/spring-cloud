@@ -1,0 +1,16 @@
+https://www.youtube.com/watch?v=1IgvFlyEPkY&ab_channel=JavaTechie
+
+https://www.youtube.com/watch?v=yYTLUWnJftY&list=PLGRDMO4rOGcNLwoack4ZiTyewUcF6y6BU&index=2&ab_channel=JavaGuides
+
+https://www.youtube.com/watch?v=9Oh5RO4P8l4&ab_channel=JavaExpert
+
+https://www.javaguides.net/2022/07/event-driven-microservices-using-spring-boot-and-apache-kafka.html
+
+G:\software\kafka_2.13-3.2.1\bin\windows>zookeeper-server-start.bat G:\software\kafka_2.13-3.2.1\config\zookeeper.properties
+
+
+https://github.com/amrutprabhu/kafka-workouts/
+
+https://github.com/amrutprabhu/kafka-workouts/tree/master/spring-cloud-stream-kafka-communication
+
+https://codingnconcepts.com/spring-boot/configure-kafka-producer-and-consumer/               (SSL Configuration)
