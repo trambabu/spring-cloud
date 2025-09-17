@@ -1,0 +1,74 @@
+https://github.com/Java-Techie-jt/spring-reactive-mongo-crud      (Including audit)
+https://hantsy.github.io/spring-reactive-sample/data/data-mongo.html
+https://github.com/hantsy/spring-reactive-sample/tree/master/boot-data-mongo
+https://bootify.io/mongodb/document-reference-in-spring-boot-mongodb.html
+https://medium.com/geekculture/types-of-update-operations-in-mongodb-using-spring-boot-11d5d4ce88cf     (update modify)
+https://www.tipstocode.com/framework/use-regex-and-sorting-in-mongodb-queries-with-spring-boot/
+
+Mongodb - audit
+https://javers.org/documentation/spring-boot-integration/
+
+
+
+
+
+
+Procedure to Create USERNAME and PASSWORD
+--------------------------------------------------------------------------------
+Start MongoDB without access control.
+
+mongod --port 27017 --dbpath /data/db1
+Connect to the instance.
+
+mongo --port 27017
+Create the user administrator.
+
+use admin
+db.createUser(
+  {
+    user: "vinyaka",
+    pwd: "vinayaka",
+    roles: [ { role: "readWrite", db: "admin" } ]
+  }
+)
+Re-start the MongoDB instance with access control.
+
+mongod --auth --port 27017 --dbpath /data/db1
+Authenticate as the user administrator.
+
+mongo --port 27017 -u "myUserAdmin" -p "abc123" \
+  --authenticationDatabase "admin"
+  
+---------------------------------------------------------------------------------
+In addition with what @Camilo Silva already mentioned, if you want to give free access to create databases, read, write databases, etc, but you don't want to create a root role, you can change the 3rd step with the following:
+--------------------------------
+Case − Using show command
+The syntax is as follows −
+show users;
+
+---------------------------------
+use admin
+db.createUser(
+  {
+    user: "myUserAdmin",
+    pwd: "abc123",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" }, 
+             { role: "dbAdminAnyDatabase", db: "admin" }, 
+             { role: "readWriteAnyDatabase", db: "admin" } ]
+  }
+)
+If you have already created the user, you can update the user as follows:
+
+First log on:
+
+mongo --port 27017 -u "myUserAdmin" -p "abc123" \
+  --authenticationDatabase "admin"
+The add permissions:
+
+use admin
+db.grantRolesToUser(
+   "myUserAdmin",
+   [ { role: "userAdminAnyDatabase", db: "admin" }, 
+     { role: "dbAdminAnyDatabase", db: "admin" }, 
+     { role: "readWriteAnyDatabase", db: "admin" } ]
+)  

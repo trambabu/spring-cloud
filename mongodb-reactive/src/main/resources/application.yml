@@ -1,0 +1,90 @@
+#spring:
+# data:
+#  mongodb:
+#   uri: mongodb://todolist:todolist@127.0.0.1:27017/todolist
+#   uri: mongodb://vinayaka:vinayaka@127.0.0.1:27017/javers_demo
+
+spring:
+  data:
+    mongodb:
+      host: 127.0.0.1
+      port: 27017
+      database: javers_demo
+      username: admin
+      password: admin
+
+  jackson:
+    default-property-inclusion: NON_NULL
+
+
+# Enable Logging mongo queries
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+
+
+javers:
+  documentDbCompatibilityEnabled: false
+  objectAccessHook: org.javers.spring.mongodb.DBRefUnproxyObjectAccessHook
+  snapshotsCacheSize: 5000      
+      
+#spring:
+#  data:
+#    mongodb:
+#      database: Productsdb
+#      host: localhost
+#      port: 27017
+
+#javers:
+#  mongodb:
+#    host: localhost
+#    port: 27017
+#    authentication-database: admin
+#    database: todolist
+#    username: todolist
+#    password: todolist
+#javers:
+#  mongodb:
+#    host: localhost
+#    port: 27017
+#    database: javers-audit
+#    authentication-database: admin
+#    username: javers
+#    password: password
+#javers:
+#  mongodb:
+#   uri: mongodb://javers:password@127.0.0.1:27017/javers-audit
+#javers:
+#  mongodb:
+#    uri: mongodb://vinayaka:vinayaka@127.0.0.1:27017/javers-demo&authSource=admin 
+#server:
+#  port: 9292     
+
+#spring:
+#  data:
+#    mongodb:
+#      uri: mongodb://localhost:27017/todolist
+
+
+#javers:
+# mongodb:
+#  host: localhost
+#  port: 27017
+#  database: todolist
+#  username: myUserAdmin
+#  password: abc123
+
+  jackson:
+    default-property-inclusion: NON_NULL
+
+
+# Enable Logging mongo queries
+#logging:
+#  level:
+#    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+
+
+#javers:
+#  documentDbCompatibilityEnabled: false
+#  objectAccessHook: org.javers.spring.mongodb.DBRefUnproxyObjectAccessHook
+#  snapshotsCacheSize: 5000 
